@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ultimate Adventure Zone</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <header>
+    <strong class="logo">UAZ</strong>
+    <nav>
+      <a href="#arena">Play</a><a href="#how">Instructions</a><a href="#about">About</a>
+      <button class="mute btn small">🔊 Sound on</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Ultimate Adventure Zone</h1>
+      <p>Pilot your ship through a live minefield. Grab energy, chase stars and beat the clock across five sectors.</p>
+      <div class="row">
+        <button id="playNow" class="btn primary">Play Now</button>
+        <a class="btn" href="#how">Instructions</a>
+        <a class="btn" href="#about">About Game</a>
+      </div>
+    </section>
+
+    <h2>Choose your difficulty</h2>
+    <div class="cards">
+      <button class="card" data-diff="easy"><b>Easy</b><span>4 lives, slow mines, 45 seconds</span><em>1× score</em></button>
+      <button class="card active" data-diff="medium"><b>Medium</b><span>3 lives, quicker mines, 40 seconds</span><em>2× score</em></button>
+      <button class="card" data-diff="hard"><b>Hard</b><span>2 lives, fast mines, 35 seconds</span><em>3× score</em></button>
+    </div>
+
+    <section id="arena">
+      <div class="hud">
+        <div>Score<b id="score">0</b></div>
+        <div>Best<b id="best">0</b></div>
+        <div>Time<b id="time">40</b></div>
+        <div>Level<b id="level">1/5</b></div>
+        <div>Lives<b id="lives">♥♥♥</b></div>
+      </div>
+      <div class="progress" title="Level goal"><i id="bar"></i></div>
+      <p id="goal">Press Start to begin.</p>
+
+      <div class="stage">
+        <canvas id="game" width="800" height="500">Your browser does not support canvas.</canvas>
+        <div id="overlay">
+          <h3 id="ovTitle">Ready, pilot?</h3>
+          <p id="ovText">Collect orbs and stars. Avoid the red mines.</p>
+          <button id="ovBtn" class="btn primary">Start game</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <button id="pause" class="btn" disabled>Pause</button>
+        <button id="restart" class="btn">Restart</button>
+        <button class="mute btn">🔊 Sound on</button>
+      </div>
+    </section>
+
+    <div class="panels">
+      <section class="panel">
+        <h2>Player profile</h2>
+        <label>Pilot name <input id="name" maxlength="16" value="Pilot"></label>
+        <p>Rank: <b id="rank">Cadet</b></p>
+        <p>Games played: <b id="played">0</b></p>
+        <p>Highest level reached: <b id="topLevel">1</b></p>
+      </section>
+      <section class="panel" id="how">
+        <h2>Instructions</h2>
+        <p><b>Move:</b> arrow keys or WASD, or point with the mouse. On touch screens, drag on the arena.</p>
+        <p><b>Pause:</b> press P or Esc.</p>
+        <p>Cyan orbs give 10 points. Gold stars give 50 points and 3 extra seconds. Red mines cost a life.</p>
+        <p>Reach the level goal before time runs out.</p>
+      </section>
+      <section class="panel" id="about">
+        <h2>About Game</h2>
+        <p>Ultimate Adventure Zone is an arcade survival collector. Each of its five sectors adds faster mines and a higher goal. Clear all five to conquer the Zone.</p>
+      </section>
+    </div>
+  </main>
+  <footer>Ultimate Adventure Zone</footer>
+  <script src="script.js"></script>
+</body>
+</html>
